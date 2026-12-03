@@ -47,7 +47,7 @@ export async function RegisterUserService(data = {}) {
 
 export async function loginUserService(data = {}) {
     const { email = '', password = '' } = data;
-
+    
     if (!email || !password) {
         const error = new Error('Email and password are required');
         error.statusCode = 400;
@@ -77,6 +77,7 @@ export async function loginUserService(data = {}) {
     }
 
     const accessToken = createAccessToken(user);
+    
 
 
     return {
@@ -89,16 +90,11 @@ export async function loginUserService(data = {}) {
     };
 }
 
-
 export async function getCurrentUserService(req){
     const _id = req.user.sub;
-    if(!_id){
-        return resizeBy.status().json({
-            status : false,
-            message : "Please login first"
-        })
-    }
-const user = await prisma.user.findUnique({
+    // requireAuth middleware guarantees req.user.sub exists,
+    // so no guard is needed here — the service just loads the user.
+const user = await prisma.User.findUnique({
       where :{
         id : _id
       },

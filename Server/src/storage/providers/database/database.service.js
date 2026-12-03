@@ -23,7 +23,7 @@ export async function saveImage(ownerId, contentType, data) {
     throw error;
   }
 
-  const image = await prisma.storedImage.create({
+  const image = await prisma.StoredImage.create({
     data: {
       id: randomUUID(),
       ownerId,
@@ -45,7 +45,7 @@ export async function getImage(imageId) {
     throw error;
   }
 
-  const image = await prisma.storedImage.findUnique({
+  const image = await prisma.StoredImage.findUnique({
     where: { id: imageId },
     select: {
       contentType: true,
@@ -76,7 +76,7 @@ export async function getListingImageUrls(ownerId, imageIds = []) {
     throw error;
   }
 
-  const images = await prisma.storedImage.findMany({
+  const images = await prisma.StoredImage.findMany({
     where: {
       id: { in: imageIds },
       ownerId,

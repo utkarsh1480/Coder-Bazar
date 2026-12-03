@@ -117,11 +117,15 @@ export async function deleteListingController(req, res, next) {
 
 export async function filterListingController(req,res,next){
     try {
-const result = filterListingSchema.safeParse(req.query);
+// Strip pagination params before parsing the filter —
+// filterListingSchema is .strict() and would reject page/limit.
+const { page: _page, limit: _limit, ...filterQuery } = req.query;
+const result = filterListingSchema.safeParse(filterQuery);
 
-const page = req.query.page || 1;
-const limit = req.query.limit || 10;
-const paginationresult = paginationValidation.safeParse({page, limit});
+const paginationresult = paginationValidation.safeParse({
+    page: _page ?? 1,
+    limit: _limit ?? 10,
+});
 
 if(!paginationresult.success){
 const error = new Error("Please Enter valid pagination Information")
@@ -135,6 +139,9 @@ error.statusCode = 400
 throw error
 }
 
+// Use the Zod-coerced numbers, not the raw string query values,
+// so the service's skip/take receive integers.
+const { page, limit } = paginationresult.data;
 const listings = await filterListingService(result.data, page, limit);
 res.status(200).json({
     status : "success",

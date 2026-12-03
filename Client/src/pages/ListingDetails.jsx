@@ -6,6 +6,7 @@ import { useToast } from "../context/ToastContext.jsx";
 import listingService from "../service/listing.service.js";
 import favoriteService from "../service/favorite.service.js";
 import conversationService from "../service/conversation.service.js";
+import { useAddToCart } from "../hooks/useAddToCart.js";
 
 import {
     Button,
@@ -33,12 +34,13 @@ const ListingDetails = () => {
     const [activeImage, setActiveImage] = useState(0);
 
     const { user } = useSelector((state) => state.auth);
+    const { addToCart, adding: cartAdding } = useAddToCart();
 
     const sellerId =
         listing?.seller?.id ||
         listing?.sellerId;
 
-    const userId = user?.user?.id;
+    const userId = user?.id;
 
     const isOwner =
         sellerId &&
@@ -616,13 +618,31 @@ const ListingDetails = () => {
                                 <div className="mt-9 grid gap-3">
                                     <Button
                                         type="button"
+                                        onClick={() =>
+                                            addToCart(listing)
+                                        }
+                                        loading={cartAdding}
+                                        disabled={
+                                            cartAdding ||
+                                            messageLoading ||
+                                            favouriteLoading
+                                        }
+                                        className="w-full rounded-full bg-[#8B9A72] px-7 py-4 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7A8961] hover:shadow-[0_12px_30px_rgba(139,154,114,0.25)] active:translate-y-0"
+                                    >
+                                        {cartAdding
+                                            ? "Adding..."
+                                            : "Add to Cart"}
+                                    </Button>
+                                    <Button
+                                        type="button"
                                         onClick={
                                             handleMessageSeller
                                         }
                                         loading={messageLoading}
                                         disabled={
                                             messageLoading ||
-                                            favouriteLoading
+                                            favouriteLoading ||
+                                            cartAdding
                                         }
                                         className="w-full rounded-full bg-[#151515] px-7 py-4 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#292929] hover:shadow-[0_12px_30px_rgba(0,0,0,0.12)] active:translate-y-0"
                                     >
@@ -637,7 +657,8 @@ const ListingDetails = () => {
                                         }
                                         disabled={
                                             favouriteLoading ||
-                                            messageLoading
+                                            messageLoading ||
+                                            cartAdding
                                         }
                                         className={`w-full rounded-full border px-7 py-4 text-sm font-medium transition-all duration-300 active:scale-[0.98] ${
                                             favourite

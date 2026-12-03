@@ -6,6 +6,9 @@ import listingRouter from '../listings/listing.routes.js';
 import favrouteRouter from '../favorites/favorites.route.js';
 import conversationRouter from '../conversations/conversations.routes.js';
 import storageRouter from '../storage/storage.routes.js';
+import cartRouter from '../cart/cart.route.js';
+import addressRouter from '../addresses/address.route.js';
+import checkoutRouter from '../checkout/checkout.route.js';
 
 const router = express.Router();
 
@@ -59,5 +62,26 @@ const router = express.Router();
 
  router.use('/conversations', conversationRouter)
  router.use('/storage', storageRouter)
+
+ /**
+  * @route /api/cart
+  * @description Cart management routes
+  * @access Private
+  */
+ router.use('/cart', cartRouter)
+
+ /**
+  * @route /api/addresses
+  * @description Address management routes
+  * @access Private
+  */
+ router.use('/addresses', addressRouter)
+
+ /**
+  * @route /api/checkout
+  * @description Checkout preview and confirm routes
+  * @access Private
+  */
+ router.use('/checkout', checkoutRouter)
 
 export default router;
