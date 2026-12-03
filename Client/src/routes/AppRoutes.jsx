@@ -11,6 +11,8 @@ import Favorites from "../pages/Favorites.jsx";
 import Messages from "../pages/Messages.jsx";
 import Profile from "../pages/Profile.jsx";
 import EditListing from "../pages/EditListing.jsx";
+import Cart from "../pages/Cart.jsx";
+import Checkout from "../pages/Checkout.jsx";
 
 const AppRoutes = () => {
   return (
@@ -26,6 +28,8 @@ const AppRoutes = () => {
         <Route path="/favorites" element={<Favorites/>} />
         <Route path="/messages" element={<Messages/>} />
         <Route path="/messages/:conversationId"element={<Messages />}/>
+        <Route path="/cart" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
         <Route
           path="/create-listing"
           element={<CreateListing/>}

@@ -62,7 +62,7 @@ if(!favourite){
       error.statusCode = 404
       throw error  
 }
-await prisma.favorite.delete({
+await prisma.Favorite.delete({
     where :{
         id : favouriteId
     }

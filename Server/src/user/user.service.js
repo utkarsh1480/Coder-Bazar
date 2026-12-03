@@ -14,7 +14,7 @@ export async function updatUserProfileService(userId, data){
     throw error;
     }
       
-    const updatedUser = await prisma.user.update({
+    const updatedUser = await prisma.User.update({
         where : {
             id : userId
         },

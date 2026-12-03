@@ -1,7 +1,9 @@
 import { Link } from "react-router-dom";
 import { resolveImageUrl } from "../../utils/imageUrl.js";
+import { useAddToCart } from "../../hooks/useAddToCart.js";
 
 const ListingCard = ({ listing }) => {
+    const { addToCart, adding } = useAddToCart();
     const imageUrl = resolveImageUrl(
         listing.images?.[0]?.url || listing.imageUrl
     );
@@ -63,6 +65,16 @@ const ListingCard = ({ listing }) => {
                         {listing.city}
                     </span>
                 </div>
+
+                <button
+                    type="button"
+                    aria-label="Add to cart"
+                    disabled={adding}
+                    onClick={(event) => addToCart(listing, event)}
+                    className="mt-4 w-full rounded-full border border-black/10 bg-[#F7F6F2] px-4 py-2.5 text-sm font-medium text-[#151515] transition-all duration-300 hover:border-black/20 hover:bg-[#EDECE7] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    {adding ? "Adding..." : "Add to Cart"}
+                </button>
             </div>
         </Link>
     );

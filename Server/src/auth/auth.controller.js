@@ -46,7 +46,7 @@ export async function login(req, res, next) {
   httpOnly: true,
   secure: true,
    sameSite: "lax",
-   domain: "eco-loom.store",
+  //  domain: "eco-loom.store", // one change here
     path: "/",
 } )
     res.status(200).json({

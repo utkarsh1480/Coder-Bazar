@@ -6,7 +6,7 @@ import { getListingImageUrls } from "../storage/storage.service.js";
 
 export async function createListingService(userId, data){
 
-    const category = await prisma.category.findUnique({
+    const category = await prisma.Category.findUnique({
         where :{
             id : data.categoryId
         }
@@ -164,11 +164,9 @@ export async function updateListingService(listingId, userId, data) {
     });
 
     if (!category) {
-      const error =  new AppError(
-        "Category not found",
-      );
-      error.statusCode = 403
-      throw error
+      const error = new Error("Category not found");
+      error.statusCode = 404;
+      throw error;
     }
   }
 
@@ -204,11 +202,9 @@ export async function deleteListingService(listingId, userId){
   });
 
   if (!listing) {
-    const error =  new AppError(
-      "Listing not found",
-    );
-    error.statusCode = 404
-    throw error
+    const error = new Error("Listing not found");
+    error.statusCode = 404;
+    throw error;
   }
 
   if (listing.sellerId !== userId) {
@@ -239,7 +235,7 @@ export async function filterListingService(filter ={}, page, limit){
     maxPrice,
     sort = "latest",
 } = filter;
-const skip = (page-1)*limit;
+const skip = (Number(page) - 1) * Number(limit);
 const where = {}
 if (search) {
     where.OR = [
@@ -303,7 +299,7 @@ let orderBy = {
 
 const listing = await prisma.Listing.findMany({
     skip,
-    take : limit,
+    take : Number(limit),
    where,
    orderBy,
     select :{
